@@ -45,7 +45,7 @@
 
 <section id="products" class="wrap">
   <h2>Our products</h2>
-  <p class="sub">Prices are per pack and include all taxes. Buy 3 and the price is simply 3 × the pack price.</p>
+  <p class="sub">Prices are per pack and include all taxes. <strong>Order 3 or more packs and get 5% off your whole order.</strong></p>
 
   <div class="grid">
 
@@ -60,7 +60,7 @@
           <li>About 9–10 g dietary fibre per 100 g</li>
           <li>Each 100 g pack is made from roughly 400–450 g of fresh bananas</li>
         </ul>
-        <div class="price"><span class="amt">₹99</span> <span class="per">per 100 g pack</span> <span class="three">3 packs: ₹297</span></div>
+        <div class="price"><span class="amt">₹99</span> <span class="per">per 100 g pack</span> <span class="three">3 packs: <del>₹297</del> ₹282</span></div>
         <details><summary>See full label</summary><img src="images/banana-back.jpg" alt="Banana Bliss back label with ingredients and nutrition" loading="lazy"></details>
       </div>
     </article>
@@ -76,7 +76,7 @@
           <li>Only 0.6 g fat and 10 mg sodium per 100 g</li>
           <li>Each 100 g pack is made from roughly 400–450 g of fresh jackfruit</li>
         </ul>
-        <div class="price"><span class="amt">₹120</span> <span class="per">per 100 g pack</span> <span class="three">3 packs: ₹360</span></div>
+        <div class="price"><span class="amt">₹120</span> <span class="per">per 100 g pack</span> <span class="three">3 packs: <del>₹360</del> ₹342</span></div>
         <details><summary>See full label</summary><img src="images/jackfruit-back.jpg" alt="Jackfruit Bliss back label with ingredients and nutrition" loading="lazy"></details>
       </div>
     </article>
@@ -92,7 +92,7 @@
           <li>Plant based and high in fibre</li>
           <li>Serve hot with rice, chapati or dosa</li>
         </ul>
-        <div class="price"><span class="amt">₹180</span> <span class="per">per 150 g kit</span> <span class="three">3 kits: ₹540</span></div>
+        <div class="price"><span class="amt">₹180</span> <span class="per">per 150 g kit</span> <span class="three">3 kits: <del>₹540</del> ₹513</span></div>
         <details><summary>How to cook &amp; ingredients</summary><img src="images/kit-back.jpg" alt="Jackfruit curry kit instructions, ingredients and storage" loading="lazy"></details>
       </div>
     </article>
@@ -103,7 +103,7 @@
         <h3>Jaffy</h3>
         <p class="tag">Details coming soon</p>
         <p>Another Kanaja favourite. Full description, weight and photo will be added here shortly. Message us on WhatsApp to ask about it today.</p>
-        <div class="price"><span class="amt">₹89</span> <span class="per">per pack</span> <span class="three">3 packs: ₹267</span></div>
+        <div class="price"><span class="amt">₹89</span> <span class="per">per pack</span> <span class="three">3 packs: <del>₹267</del> ₹254</span></div>
       </div>
     </article>
 
@@ -146,17 +146,17 @@
   <h2>Price list</h2>
   <div class="tbl-wrap">
   <table class="prices">
-    <thead><tr><th>Product</th><th>Pack</th><th>1 pack</th><th>3 packs</th></tr></thead>
+    <thead><tr><th>Product</th><th>Pack</th><th>1 pack</th><th>3 packs (5% off)</th></tr></thead>
     <tbody>
-      <tr><td>Instant Jackfruit Curry Kit</td><td>150 g</td><td>₹180</td><td>₹540</td></tr>
-      <tr><td>Banana Bliss</td><td>100 g</td><td>₹99</td><td>₹297</td></tr>
-      <tr><td>Jackfruit Bliss</td><td>100 g</td><td>₹120</td><td>₹360</td></tr>
-      <tr><td>Jaffy</td><td>—</td><td>₹89</td><td>₹267</td></tr>
-      <tr class="total"><td colspan="3">One of each, ×3 (all four products)</td><td>₹1,464</td></tr>
+      <tr><td>Instant Jackfruit Curry Kit</td><td>150 g</td><td>₹180</td><td><del>₹540</del> ₹513</td></tr>
+      <tr><td>Banana Bliss</td><td>100 g</td><td>₹99</td><td><del>₹297</del> ₹282</td></tr>
+      <tr><td>Jackfruit Bliss</td><td>100 g</td><td>₹120</td><td><del>₹360</del> ₹342</td></tr>
+      <tr><td>Jaffy</td><td>—</td><td>₹89</td><td><del>₹267</del> ₹254</td></tr>
+      <tr class="total"><td colspan="3">One of each, ×3 (all four products)</td><td><del>₹1,464</del> ₹1,391</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">MRP inclusive of all taxes. Delivery charges, if any, are confirmed on WhatsApp.</p>
+  <p class="note">5% bulk discount applies when an order has 3 or more packs in total, in any mix. Prices rounded to the nearest rupee. MRP inclusive of all taxes. Delivery charges, if any, are confirmed on WhatsApp.</p>
 </section>
 
 <section id="order" class="band">
@@ -172,6 +172,7 @@
       </div>
       <label class="field">Your name<input id="fName" type="text" autocomplete="name"></label>
       <label class="field">Delivery town / address<textarea id="fAddr" rows="2" autocomplete="street-address"></textarea></label>
+      <p class="total-line" id="discLine" hidden>Bulk discount (5%): <strong id="disc"></strong></p>
       <p class="total-line">Total: <strong id="total">₹0</strong></p>
       <p id="err" class="err" role="alert" hidden></p>
       <button class="btn btn-wa" type="submit">Send order on WhatsApp</button>
@@ -216,8 +217,15 @@
   var totalEl = document.getElementById('total');
   var err = document.getElementById('err');
   function qty(i) { var n = parseInt(i.value, 10); return n > 0 ? Math.min(n, 50) : 0; }
-  function total() { return inputs.reduce(function (s, i) { return s + qty(i) * +i.dataset.price; }, 0); }
-  function update() { totalEl.textContent = '₹' + total().toLocaleString('en-IN'); }
+  function packs() { return inputs.reduce(function (s, i) { return s + qty(i); }, 0); }
+  function subtotal() { return inputs.reduce(function (s, i) { return s + qty(i) * +i.dataset.price; }, 0); }
+  function total() { return packs() >= 3 ? Math.round(subtotal() * 0.95) : subtotal(); }
+  function update() {
+    var d = subtotal() - total();
+    document.getElementById('discLine').hidden = d <= 0;
+    document.getElementById('disc').textContent = '-₹' + d.toLocaleString('en-IN');
+    totalEl.textContent = '₹' + total().toLocaleString('en-IN');
+  }
   inputs.forEach(function (i) { i.addEventListener('input', update); });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -230,7 +238,7 @@
     err.hidden = true;
     var name = document.getElementById('fName').value.trim();
     var addr = document.getElementById('fAddr').value.trim();
-    var msg = 'Hello, I would like to order:\n' + lines.join('\n') + '\nTotal: Rs.' + total() +
+    var msg = 'Hello, I would like to order:\n' + lines.join('\n') + (subtotal() > total() ? '\nBulk discount 5%: -Rs.' + (subtotal() - total()) : '') + '\nTotal: Rs.' + total() +
       (name ? '\nName: ' + name : '') + (addr ? '\nDelivery to: ' + addr : '');
     window.open('https://wa.me/919482007023?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });

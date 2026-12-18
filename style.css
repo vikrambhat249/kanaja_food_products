@@ -83,3 +83,4 @@ footer p{margin:0}
 }
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+del{color:#8a7a70;font-weight:400}
